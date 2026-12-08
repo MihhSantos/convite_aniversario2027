@@ -1,0 +1,96 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #080309;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Mantém a arte inteira e faz os elementos acompanharem sua proporção */
+.container {
+  position: relative;
+  width: min(100vw, 59vh);
+  width: min(100vw, 59svh);
+  aspect-ratio: 944 / 1600;
+  flex: 0 0 auto;
+}
+
+.fundo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+/* Área de posicionamento dos três botões sobre os círculos da arte */
+.botoes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.botoes button {
+  position: absolute;
+  top: 49.95%;
+  width: clamp(42px, 9.5%, 90px);
+  aspect-ratio: 1;
+  padding: 3px;
+  border: 1.5px solid #f4c65e;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+
+  color: #fff3d2;
+  background: linear-gradient(145deg, rgba(117, 24, 65, 0.97), rgba(45, 7, 34, 0.97));
+  box-shadow: 0 0 0 2px rgba(205, 145, 48, 0.35), 0 2px 9px rgba(0, 0, 0, 0.65), inset 0 0 9px rgba(244, 198, 94, 0.18);
+
+  font-family: Georgia, serif;
+  font-size: clamp(6px, 1.35vw, 12px);
+  font-weight: 700;
+  line-height: 1.08;
+  cursor: pointer;
+}
+
+/* Centros dos três círculos dourados do convite */
+.botoes button:nth-child(1) {
+  left: 35.4%;
+}
+
+.botoes button:nth-child(2) {
+  left: 51.6%;
+}
+
+.botoes button:nth-child(3) {
+  left: 67.6%;
+}
+
+.botoes button:active {
+  transform: translate(-50%, -50%) scale(0.96);
+}
+
+.info-confirmacao {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 26vh;
+  width: 80%;
+  max-width: 300px;
+  text-align: center;
+  font-size: clamp(10px, 3vw, 14px);
+  color: #fff;
+  line-height: 1.3;
+  padding: 6px 10px;
+  border-radius: 15px;
+}
